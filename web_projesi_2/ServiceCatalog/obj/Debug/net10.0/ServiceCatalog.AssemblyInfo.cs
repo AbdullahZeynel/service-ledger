@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ServiceCatalog")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+05edf5ed97207e1738eff12a5cf8b73085e2d0e3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+24ff3f9b34ddd253e478031bbc8d3be8743e54e6")]
 [assembly: System.Reflection.AssemblyProductAttribute("ServiceCatalog")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ServiceCatalog")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
