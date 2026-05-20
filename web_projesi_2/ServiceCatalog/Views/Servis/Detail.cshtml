@@ -1,0 +1,83 @@
+@model ServiceCatalog.Models.ViewModels.ServisDetailViewModel
+@{
+    ViewData["Title"] = Model.ServisAdi + " - Detay";
+}
+
+<div class="d-flex align-items-center mb-4">
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm me-3">
+        <i class="bi bi-arrow-left"></i>
+    </a>
+    <h2 class="mb-0"><i class="bi bi-info-circle me-2 text-info"></i>Servis Detayı</h2>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+        <div class="card bg-secondary bg-opacity-10 border border-secondary">
+            <div class="card-header d-flex justify-content-between align-items-center border-secondary py-3">
+                <span class="fw-bold fs-5">@Model.ServisAdi</span>
+                <div class="btn-group btn-group-sm">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-warning">
+                        <i class="bi bi-pencil me-1"></i>Düzenle
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">
+                        <i class="bi bi-trash me-1"></i>Sil
+                    </a>
+                </div>
+            </div>
+            <div class="card-body p-4">
+                <dl class="row gy-2">
+                    <dt class="col-sm-4 text-secondary">Servis Adı</dt>
+                    <dd class="col-sm-8 fw-semibold">@Model.ServisAdi</dd>
+
+                    <dt class="col-sm-4 text-secondary">Port Numarası</dt>
+                    <dd class="col-sm-8">
+                        <span class="badge bg-primary font-monospace fs-6">:@Model.PortNumarasi</span>
+                    </dd>
+
+                    <dt class="col-sm-4 text-secondary">İmaj Tipi</dt>
+                    <dd class="col-sm-8">
+                        @{
+                            var (icon, color) = Model.ImajTipi switch
+                            {
+                                "Docker" => ("bi-box-seam", "text-info"),
+                                "LXC" => ("bi-cpu", "text-warning"),
+                                "VM" => ("bi-hdd-stack", "text-success"),
+                                "Bare-metal" => ("bi-server", "text-danger"),
+                                _ => ("bi-gear", "text-secondary")
+                            };
+                        }
+                        <span class="@color fw-semibold">
+                            <i class="bi @icon me-1"></i>@Model.ImajTipi
+                        </span>
+                    </dd>
+
+                    <dt class="col-sm-4 text-secondary">Açıklama</dt>
+                    <dd class="col-sm-8">
+                        @if (string.IsNullOrWhiteSpace(Model.Aciklama))
+                        {
+                            <span class="text-secondary fst-italic">—</span>
+                        }
+                        else
+                        {
+                            <span>@Model.Aciklama</span>
+                        }
+                    </dd>
+
+                    <dt class="col-sm-4 text-secondary">Oluşturulma Tarihi</dt>
+                    <dd class="col-sm-8">
+                        <span class="font-monospace">@Model.OlusturulmaTarihi.ToString("dd.MM.yyyy HH:mm:ss")</span>
+                    </dd>
+                </dl>
+
+                @if (Model.MimariSemasi != null && Model.MimariSemasi.Length > 0)
+                {
+                    <hr class="border-secondary" />
+                    <h6 class="text-secondary mb-3"><i class="bi bi-diagram-3 me-2"></i>Mimari Şeması</h6>
+                    <img src="data:image/png;base64,@Convert.ToBase64String(Model.MimariSemasi)"
+                         alt="Mimari Şeması" class="img-fluid rounded border border-secondary"
+                         style="max-width:100%;" />
+                }
+            </div>
+        </div>
+    </div>
+</div>

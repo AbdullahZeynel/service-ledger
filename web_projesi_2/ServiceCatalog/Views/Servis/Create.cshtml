@@ -1,0 +1,81 @@
+@model ServiceCatalog.Models.ViewModels.ServisCreateViewModel
+@{
+    ViewData["Title"] = "Yeni Servis Ekle";
+    var imajTipleri = new[] { "Docker", "LXC", "VM", "Bare-metal", "Other" };
+}
+
+<div class="d-flex align-items-center mb-4">
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm me-3">
+        <i class="bi bi-arrow-left"></i>
+    </a>
+    <h2 class="mb-0"><i class="bi bi-plus-circle me-2 text-primary"></i>Yeni Servis Ekle</h2>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+        <div class="card bg-secondary bg-opacity-10 border border-secondary">
+            <div class="card-body p-4">
+                <form asp-action="Create" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="ServisAdi" class="form-label">Servis Adı <span class="text-danger">*</span></label>
+                        <input asp-for="ServisAdi" class="form-control bg-dark border-secondary text-light"
+                               placeholder="örn. nginx-proxy, postgres-db" />
+                        <span asp-validation-for="ServisAdi" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="PortNumarasi" class="form-label">Port Numarası <span class="text-danger">*</span></label>
+                            <input asp-for="PortNumarasi" type="number" class="form-control bg-dark border-secondary text-light"
+                                   placeholder="1-65535" min="1" max="65535" />
+                            <span asp-validation-for="PortNumarasi" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="ImajTipi" class="form-label">İmaj Tipi <span class="text-danger">*</span></label>
+                            <select asp-for="ImajTipi" class="form-select bg-dark border-secondary text-light">
+                                <option value="">-- Seçiniz --</option>
+                                @foreach (var tip in imajTipleri)
+                                {
+                                    <option value="@tip">@tip</option>
+                                }
+                            </select>
+                            <span asp-validation-for="ImajTipi" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Aciklama" class="form-label">Açıklama</label>
+                        <textarea asp-for="Aciklama" class="form-control bg-dark border-secondary text-light"
+                                  rows="4" placeholder="Servis hakkında kısa açıklama..."></textarea>
+                        <span asp-validation-for="Aciklama" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="MimariSemasiFile" class="form-label">Mimari Şeması</label>
+                        <input asp-for="MimariSemasiFile" type="file" class="form-control bg-dark border-secondary text-light"
+                               accept="image/*" />
+                        <div class="form-text text-secondary small">
+                            <i class="bi bi-info-circle me-1"></i>Maksimum dosya boyutu: 5MB. Kabul edilen formatlar: JPEG, PNG, GIF, WEBP, BMP, SVG.
+                        </div>
+                        <span asp-validation-for="MimariSemasiFile" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save me-1"></i>Kaydet
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">İptal</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

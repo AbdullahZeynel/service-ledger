@@ -1,0 +1,54 @@
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin-bottom: 0;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+.table-dark td,
+.table-dark th {
+    vertical-align: middle;
+}
+
+.navbar-brand i {
+    font-size: 1.4rem;
+}
+
+.card {
+    border-radius: 0.5rem;
+}
+
+.btn-group .btn {
+    white-space: nowrap;
+}
+
+.badge.font-monospace {
+    font-size: 0.85em;
+    letter-spacing: 0.02em;
+}
+
+.img-thumbnail {
+    background-color: transparent;
+}
+
+dl.row dt {
+    padding-top: 0.25rem;
+}
+
+dl.row dd {
+    padding-top: 0.25rem;
+    margin-bottom: 0;
+}
