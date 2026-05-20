@@ -1,16 +1,24 @@
 <!DOCTYPE html>
-<html lang="tr" data-bs-theme="dark">
+<html lang="tr" data-theme="dark" data-bs-theme="dark">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Container Catalog</title>
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme');
+            if (t !== 'light' && t !== 'dark') { t = 'dark'; }
+            document.documentElement.setAttribute('data-theme', t);
+            document.documentElement.setAttribute('data-bs-theme', t);
+        })();
+    </script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body class="bg-dark text-light min-vh-100 d-flex flex-column">
     <header>
-        <nav class="navbar navbar-expand-sm navbar-dark bg-dark border-bottom border-secondary">
+        <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
             <div class="container">
                 <a class="navbar-brand fw-bold" asp-controller="Servis" asp-action="Index">
                     <i class="bi bi-server me-2 text-primary"></i>Container Catalog
@@ -27,9 +35,13 @@
                             </a>
                         </li>
                     </ul>
-                    @if (User.Identity?.IsAuthenticated == true)
-                    {
-                        <div class="d-flex align-items-center gap-3">
+                    <div class="d-flex align-items-center gap-3 mt-3 mt-sm-0">
+                        <button id="themeToggle" type="button" class="theme-toggle" aria-label="Tema değiştir" title="Tema değiştir">
+                            <i class="bi bi-moon-stars-fill theme-icon-dark"></i>
+                            <i class="bi bi-sun-fill theme-icon-light"></i>
+                        </button>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
                             <span class="text-secondary small">
                                 <i class="bi bi-person-circle me-1"></i>@User.Identity.Name
                             </span>
@@ -39,8 +51,8 @@
                                     <i class="bi bi-box-arrow-right me-1"></i>Çıkış
                                 </button>
                             </form>
-                        </div>
-                    }
+                        }
+                    </div>
                 </div>
             </div>
         </nav>
@@ -73,11 +85,92 @@
         </main>
     </div>
 
-    <footer class="border-top border-secondary py-3 text-center text-secondary small">
+    <footer class="border-top py-3 text-center text-secondary small">
         &copy; @DateTime.Now.Year Container Catalog &mdash; SysAdmin Dashboard
     </footer>
 
+    <div id="imgLightbox" class="img-lightbox" role="dialog" aria-modal="true" aria-label="Görsel önizleme">
+        <button type="button" class="img-lightbox-close" aria-label="Kapat"><i class="bi bi-x-lg"></i></button>
+        <img src="" alt="" class="img-lightbox-content" />
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            var root = document.documentElement;
+
+            // --- Theme toggle ---
+            var toggle = document.getElementById('themeToggle');
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                    root.setAttribute('data-theme', next);
+                    root.setAttribute('data-bs-theme', next);
+                    localStorage.setItem('theme', next);
+                });
+            }
+
+            // --- Navbar shadow on scroll ---
+            var nav = document.querySelector('.navbar');
+            function onScroll() {
+                if (nav) { nav.classList.toggle('scrolled', window.scrollY > 8); }
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+
+            // --- Flash messages: slide-in + auto-dismiss ---
+            document.querySelectorAll('.alert-dismissible').forEach(function (el) {
+                el.classList.add('flash-in');
+                setTimeout(function () {
+                    if (window.bootstrap && el.isConnected) {
+                        bootstrap.Alert.getOrCreateInstance(el).close();
+                    }
+                }, 4000);
+            });
+
+            // --- Submit buttons: loading state ---
+            document.querySelectorAll('form').forEach(function (form) {
+                form.addEventListener('submit', function () {
+                    var btn = form.querySelector('button[type="submit"]');
+                    if (!btn || btn.disabled) { return; }
+                    btn.disabled = true;
+                    var sp = document.createElement('span');
+                    sp.className = 'spinner-border spinner-border-sm me-2';
+                    sp.setAttribute('aria-hidden', 'true');
+                    btn.prepend(sp);
+                    // Fail-safe: re-enable if submission was blocked (e.g. validation).
+                    setTimeout(function () {
+                        if (btn.isConnected) { btn.disabled = false; sp.remove(); }
+                    }, 10000);
+                });
+            });
+
+            // --- Image lightbox ---
+            var lb = document.getElementById('imgLightbox');
+            if (lb) {
+                var lbImg = lb.querySelector('.img-lightbox-content');
+                function closeLb() {
+                    lb.classList.remove('open');
+                    document.body.style.overflow = '';
+                }
+                document.querySelectorAll('main img').forEach(function (img) {
+                    img.classList.add('zoomable');
+                    img.addEventListener('click', function () {
+                        lbImg.src = img.src;
+                        lbImg.alt = img.alt || '';
+                        lb.classList.add('open');
+                        document.body.style.overflow = 'hidden';
+                    });
+                });
+                lb.addEventListener('click', function (e) {
+                    if (e.target === lb || e.target.closest('.img-lightbox-close')) { closeLb(); }
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape') { closeLb(); }
+                });
+            }
+        })();
+    </script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

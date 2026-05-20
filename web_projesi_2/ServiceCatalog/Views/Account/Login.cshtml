@@ -4,16 +4,29 @@
     Layout = null;
 }
 <!DOCTYPE html>
-<html lang="tr" data-bs-theme="dark">
+<html lang="tr" data-theme="dark" data-bs-theme="dark">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Giriş Yap - Container Catalog</title>
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme');
+            if (t !== 'light' && t !== 'dark') { t = 'dark'; }
+            document.documentElement.setAttribute('data-theme', t);
+            document.documentElement.setAttribute('data-bs-theme', t);
+        })();
+    </script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body class="bg-dark text-light d-flex align-items-center min-vh-100">
+    <button id="themeToggle" type="button" class="theme-toggle position-absolute top-0 end-0 m-3"
+            aria-label="Tema değiştir" title="Tema değiştir">
+        <i class="bi bi-moon-stars-fill theme-icon-dark"></i>
+        <i class="bi bi-sun-fill theme-icon-light"></i>
+    </button>
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-12 col-sm-8 col-md-6 col-lg-4">
@@ -32,7 +45,10 @@
                         <form asp-action="Login" method="post">
                             @Html.AntiForgeryToken()
 
-                            <div asp-validation-summary="All" class="alert alert-danger py-2 small" role="alert"></div>
+                            @if (!ViewData.ModelState.IsValid)
+                            {
+                                <div asp-validation-summary="All" class="alert alert-danger py-2 small" role="alert"></div>
+                            }
 
                             <div class="mb-3">
                                 <label asp-for="Username" class="form-label text-secondary small">Kullanıcı Adı</label>
@@ -70,5 +86,34 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var toggle = document.getElementById('themeToggle');
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                    root.setAttribute('data-theme', next);
+                    root.setAttribute('data-bs-theme', next);
+                    localStorage.setItem('theme', next);
+                });
+            }
+            var form = document.querySelector('form');
+            if (form) {
+                form.addEventListener('submit', function () {
+                    var btn = form.querySelector('button[type="submit"]');
+                    if (!btn || btn.disabled) { return; }
+                    btn.disabled = true;
+                    var sp = document.createElement('span');
+                    sp.className = 'spinner-border spinner-border-sm me-2';
+                    sp.setAttribute('aria-hidden', 'true');
+                    btn.prepend(sp);
+                    setTimeout(function () {
+                        if (btn.isConnected) { btn.disabled = false; sp.remove(); }
+                    }, 10000);
+                });
+            }
+        })();
+    </script>
 </body>
 </html>
