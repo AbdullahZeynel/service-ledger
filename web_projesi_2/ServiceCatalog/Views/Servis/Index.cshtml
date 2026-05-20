@@ -95,8 +95,9 @@ else
                                 {
                                     "Docker" => ("bi-box-seam", "text-info"),
                                     "LXC" => ("bi-cpu", "text-warning"),
-                                    "VM" => ("bi-hdd-stack", "text-success"),
+                                    "Virtual Machine (KVM/QEMU)" or "Virtual Machine (VMware)" or "Virtual Machine (VirtualBox)" => ("bi-hdd-stack", "text-success"),
                                     "Bare-metal" => ("bi-server", "text-danger"),
+                                    "Systemd Service" => ("bi-gear-wide-connected", "text-secondary"),
                                     _ => ("bi-gear", "text-secondary")
                                 };
                             }

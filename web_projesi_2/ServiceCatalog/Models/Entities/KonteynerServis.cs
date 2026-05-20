@@ -22,5 +22,8 @@ public class KonteynerServis
 
     public byte[]? MimariSemasi { get; set; }
 
+    [MaxLength(100)]
+    public string? SanallaştırmaPlatformu { get; set; }
+
     public DateTime OlusturulmaTarihi { get; set; } = DateTime.Now;
 }

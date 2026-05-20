@@ -17,5 +17,9 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<SysAdmin>()
             .HasIndex(s => s.Username)
             .IsUnique();
+
+        modelBuilder.Entity<KonteynerServis>()
+            .Property(k => k.MimariSemasi)
+            .HasColumnType("VARBINARY(MAX)");
     }
 }

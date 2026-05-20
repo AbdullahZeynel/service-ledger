@@ -8,5 +8,6 @@ public class ServisDetailViewModel
     public string ImajTipi { get; set; } = string.Empty;
     public string? Aciklama { get; set; }
     public byte[]? MimariSemasi { get; set; }
+    public string? SanallaştırmaPlatformu { get; set; }
     public DateTime OlusturulmaTarihi { get; set; }
 }

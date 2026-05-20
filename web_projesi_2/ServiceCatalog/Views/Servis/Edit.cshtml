@@ -1,7 +1,17 @@
 @model ServiceCatalog.Models.ViewModels.ServisEditViewModel
 @{
     ViewData["Title"] = "Servis Düzenle";
-    var imajTipleri = new[] { "Docker", "LXC", "VM", "Bare-metal", "Other" };
+    var imajTipleri = new[]
+    {
+        "Docker",
+        "LXC",
+        "Virtual Machine (KVM/QEMU)",
+        "Virtual Machine (VMware)",
+        "Virtual Machine (VirtualBox)",
+        "Bare-metal",
+        "Systemd Service",
+        "Other"
+    };
 }
 
 <div class="d-flex align-items-center mb-4">
@@ -51,6 +61,16 @@
                         <label asp-for="Aciklama" class="form-label">Açıklama</label>
                         <textarea asp-for="Aciklama" class="form-control bg-dark border-secondary text-light" rows="4"></textarea>
                         <span asp-validation-for="Aciklama" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="SanallaştırmaPlatformu" class="form-label">Sanallaştırma Platformu</label>
+                        <input asp-for="SanallaştırmaPlatformu" class="form-control bg-dark border-secondary text-light"
+                               placeholder="örn. Proxmox 8.2, ESXi 7.0, Debian 13 bare" />
+                        <div class="form-text text-secondary small">
+                            <i class="bi bi-info-circle me-1"></i>Servisin çalıştığı host platform (isteğe bağlı).
+                        </div>
+                        <span asp-validation-for="SanallaştırmaPlatformu" class="text-danger small"></span>
                     </div>
 
                     <div class="mb-4">

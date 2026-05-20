@@ -24,4 +24,8 @@ public class ServisCreateViewModel
 
     [Display(Name = "Mimari Şeması")]
     public IFormFile? MimariSemasiFile { get; set; }
+
+    [MaxLength(100, ErrorMessage = "Sanallaştırma platformu en fazla 100 karakter olabilir.")]
+    [Display(Name = "Sanallaştırma Platformu")]
+    public string? SanallaştırmaPlatformu { get; set; }
 }

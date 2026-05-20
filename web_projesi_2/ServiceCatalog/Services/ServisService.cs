@@ -54,7 +54,8 @@ public class ServisService : IServisService
             PortNumarasi = entity.PortNumarasi,
             ImajTipi = entity.ImajTipi,
             Aciklama = entity.Aciklama,
-            MevcutMimariSemasi = entity.MimariSemasi
+            MevcutMimariSemasi = entity.MimariSemasi,
+            SanallaştırmaPlatformu = entity.SanallaştırmaPlatformu
         };
     }
 
@@ -66,6 +67,7 @@ public class ServisService : IServisService
             PortNumarasi = model.PortNumarasi,
             ImajTipi = model.ImajTipi,
             Aciklama = model.Aciklama,
+            SanallaştırmaPlatformu = model.SanallaştırmaPlatformu,
             OlusturulmaTarihi = DateTime.Now
         };
 
@@ -84,6 +86,7 @@ public class ServisService : IServisService
         entity.PortNumarasi = model.PortNumarasi;
         entity.ImajTipi = model.ImajTipi;
         entity.Aciklama = model.Aciklama;
+        entity.SanallaştırmaPlatformu = model.SanallaştırmaPlatformu;
 
         if (model.MimariSemasiFile != null)
             entity.MimariSemasi = await ProcessImageAsync(model.MimariSemasiFile);
@@ -136,6 +139,7 @@ public class ServisService : IServisService
         ImajTipi = e.ImajTipi,
         Aciklama = e.Aciklama,
         MimariSemasi = e.MimariSemasi,
+        SanallaştırmaPlatformu = e.SanallaştırmaPlatformu,
         OlusturulmaTarihi = e.OlusturulmaTarihi
     };
 }
